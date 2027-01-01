@@ -1,0 +1,59 @@
+[
+  {
+    "id": "articulated-dragon",
+    "name": "Articulated Dragon",
+    "type": "physical",
+    "price": 24,
+    "image": "/images/dragon-print.jpg",
+    "description": "A fully articulated dragon with flexible joints, printed in teal PLA. It is about 30 cm from nose to tail and comes ready to display or play with. Printed to order and ships in 3 to 5 days.",
+    "active": true
+  },
+  {
+    "id": "geometric-planter",
+    "name": "Geometric Planter",
+    "type": "physical",
+    "price": 18,
+    "image": "/images/planter-print.jpg",
+    "description": "A faceted planter for small succulents and cacti, printed in matte white PLA. It has a drainage hole and a matching drip tray. Plant is not included. Printed to order and ships in 3 to 5 days.",
+    "active": true
+  },
+  {
+    "id": "phone-stand",
+    "name": "Phone Stand",
+    "type": "physical",
+    "price": 12,
+    "image": "/images/phone-stand-print.jpg",
+    "description": "A sturdy desk stand for any phone, printed in charcoal PLA. It holds your phone at a good angle for video calls and keeps the charging port free. Printed to order and ships in 3 to 5 days.",
+    "active": true
+  },
+  {
+    "id": "dragon-stl",
+    "name": "Articulated Dragon - STL File",
+    "type": "digital",
+    "price": 6,
+    "image": "/images/dragon-file.jpg",
+    "description": "The 3D model of the articulated dragon. Print it at any size on your own printer. You get one STL file by download link right after payment.",
+    "file": "articulated-dragon.stl",
+    "active": true
+  },
+  {
+    "id": "planter-stl",
+    "name": "Geometric Planter - STL File",
+    "type": "digital",
+    "price": 5,
+    "image": "/images/planter-file.jpg",
+    "description": "The 3D model of the faceted planter. Print it in any color you like. You get one STL file by download link right after payment.",
+    "file": "geometric-planter.stl",
+    "active": true
+  },
+  {
+    "id": "wall-hook-stl",
+    "name": "Wall Hook - STL File",
+    "type": "digital",
+    "price": 4,
+    "image": "/images/hook-file.jpg",
+    "description": "The 3D model of a strong wall hook for coats, bags and leashes. You get one STL file by download link right after payment.",
+    "file": "wall-hook.stl",
+    "active": true
+  }
+]

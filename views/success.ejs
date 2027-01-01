@@ -1,0 +1,50 @@
+<%- include('partials/header', { title: title }) %>
+
+<div class="success-card">
+  <p class="eyebrow">Order confirmed</p>
+  <h1>Thank you!</h1>
+  <p>Your payment to <%= shopName %> went through<% if (email) { %> and a receipt was sent to <strong><%= email %></strong><% } %>.</p>
+
+  <% if (downloads.length) { %>
+    <div class="downloads">
+      <h2>Your digital files</h2>
+      <p class="hint">Click to download your file. Save it to your computer or phone now. Keep the address of this page in case you need it again.</p>
+      <ul class="download-list">
+        <% downloads.forEach(function (download) { %>
+          <li>
+            <span><%= download.name %></span>
+            <a class="btn btn-primary" href="<%= download.url %>">Download</a>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <% if (shipping.length) { %>
+    <div class="ship-block">
+      <h2>Shipping to</h2>
+      <address>
+        <% shipping.forEach(function (line) { %><%= line %><br><% }) %>
+      </address>
+      <p class="hint">Your printed items will ship to this address.</p>
+    </div>
+  <% } %>
+
+  <div>
+    <h2>Order summary</h2>
+    <ul class="summary-list">
+      <% items.forEach(function (item) { %>
+        <li><span><%= item.name %> × <%= item.qty %></span><span><%= item.amount %></span></li>
+      <% }) %>
+      <li class="summary-total"><span>Total</span><span><%= total %></span></li>
+    </ul>
+  </div>
+
+  <p class="success-actions"><a class="btn" href="/">Back to the shop</a></p>
+</div>
+
+<%- include('partials/footer') %>
+<script>
+  // The order is paid, so empty the cart in this browser.
+  writeCart([]);
+</script>

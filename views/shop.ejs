@@ -1,0 +1,25 @@
+<%- include('partials/header', { title: title }) %>
+
+<section class="intro">
+  <h1><%= shopName %></h1>
+  <p>3D prints and 3D files. Printed items ship to your door. Digital files download right after payment.</p>
+</section>
+
+<ul class="product-grid">
+  <% products.forEach(function (product) { %>
+    <li class="product-card">
+      <a href="/product/<%= product.id %>">
+        <div class="product-photo">
+          <img src="<%= product.image %>" alt="<%= product.name %>" width="600" height="600" loading="lazy">
+        </div>
+        <div class="product-info">
+          <span class="tag tag-<%= product.type %>"><%= product.type === 'digital' ? 'Digital file' : 'Physical print' %></span>
+          <h2 class="product-name"><%= product.name %></h2>
+          <p class="product-price"><%= formatPrice(product.priceCents) %></p>
+        </div>
+      </a>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('partials/footer') %>

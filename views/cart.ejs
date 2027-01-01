@@ -1,0 +1,31 @@
+<%- include('partials/header', { title: title }) %>
+
+<h1 class="page-title">Your cart</h1>
+
+<p class="notice" id="cancel-notice" hidden>Checkout was cancelled. Your cart is still here.</p>
+
+<div id="cart-app" hidden>
+  <ul id="cart-items" class="cart-items"></ul>
+
+  <div class="cart-summary">
+    <p class="cart-total"><span>Total</span><strong id="cart-total"></strong></p>
+    <p class="hint" id="cart-ship-note" hidden>You will enter your shipping address on the next step, in Stripe Checkout.</p>
+    <button class="btn btn-primary btn-wide" id="checkout-btn" type="button">Checkout with card</button>
+    <p class="hint">Secure payment by Stripe for <%= shopName %>. You can pay with a debit or credit card.</p>
+    <p class="error" id="checkout-error" role="alert" hidden></p>
+  </div>
+</div>
+
+<div id="cart-empty" class="empty" hidden>
+  <p>Your cart is empty.</p>
+  <p><a class="btn" href="/">Browse the shop</a></p>
+</div>
+
+<script>
+  window.__PRODUCTS__ = <%- productsJson %>;
+  window.__CURRENCY__ = <%- currencyJson %>;
+  window.__CANCELED__ = <%- canceledJson %>;
+</script>
+
+<%- include('partials/footer') %>
+<script src="/cart.js"></script>

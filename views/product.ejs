@@ -1,0 +1,40 @@
+<%- include('partials/header', { title: title }) %>
+
+<article>
+  <p class="back"><a href="/">← Back to the shop</a></p>
+
+  <div class="product-layout">
+    <div class="product-photo product-photo-large">
+      <img src="<%= product.image %>" alt="<%= product.name %>" width="1000" height="1000">
+    </div>
+
+    <div class="product-details">
+      <span class="tag tag-<%= product.type %>"><%= product.type === 'digital' ? 'Digital file' : 'Physical print' %></span>
+      <h1><%= product.name %></h1>
+      <p class="product-price product-price-large"><%= formatPrice(product.priceCents) %></p>
+      <p class="product-desc"><%= product.description %></p>
+
+      <button class="btn btn-primary" id="add-to-cart" type="button" data-id="<%= product.id %>">Add to cart</button>
+      <p class="hint" id="cart-note" role="status" aria-live="polite"></p>
+
+      <ul class="facts">
+        <% if (product.type === 'digital') { %>
+          <li>Digital file: you get a download link on the page after payment.</li>
+          <li>No shipping and no waiting.</li>
+        <% } else { %>
+          <li>Physical print: it ships to you.</li>
+          <li>Your shipping address is collected at checkout.</li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<script>
+  document.getElementById('add-to-cart').addEventListener('click', function () {
+    addToCart(this.dataset.id);
+    document.getElementById('cart-note').innerHTML = 'Added to cart. <a href="/cart">Go to cart →</a>';
+  });
+</script>
+
+<%- include('partials/footer') %>

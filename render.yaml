@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: kajun-3d-studio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: SHOP_NAME
+        value: "Kajun 3D Studio"
+      - key: CURRENCY
+        value: usd
+      - key: SHIPPING_COUNTRIES
+        value: US,CA,GB,AU,NZ,IE
